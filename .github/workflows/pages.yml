@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: echo "PYTHONPATH=$PWD" >> $GITHUB_ENV
       - run: python scripts/gen_openapi.py
       - uses: actions/upload-pages-artifact@v3
         with:
